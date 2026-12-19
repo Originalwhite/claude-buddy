@@ -9,6 +9,10 @@ taskbar and reacts to what Claude Code is doing.
 (simulated) Claude Code session adding a feature, with the buddy reacting to every
 step, then passing the time.
 
+
+https://github.com/user-attachments/assets/9f2a6a88-0fec-4fae-a192-07ccea4ef07c
+
+
 > Unofficial fan project. Not affiliated with or endorsed by Anthropic. Claude and
 > the Claude Code mascot belong to Anthropic.
 
