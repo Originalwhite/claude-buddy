@@ -1,0 +1,7 @@
+sprites/
+sprites.new/
+sprites.old/
+previews/
+render.log
+*.blend1
+__pycache__/

@@ -1,0 +1,13 @@
+[Unit]
+Description=Claude buddy (desktop companion for Claude Code)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Environment=QT_QPA_PLATFORM=xcb
+ExecStart=/usr/bin/env python3 %h/.local/share/claude-buddy/buddy/buddy.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
