@@ -7,7 +7,9 @@ Code hook events appended (one JSON object per line) to
 
     {"ts": 1734567890.1, "event": "tool", "tool": "Edit", "text": "Editing build.py"}
 
-Events: session_start, prompt, tool, stop, notify, session_end, wave.
+Events: session_start, prompt, tool, stop, notify, session_end, wave, plus
+for demos and scripting: {"event": "hobby", "name": "dance", "duration": 8}
+and {"event": "goto", "x": 3000} (screen x).
 
 While Claude works, the animation follows the tool (typing for edits, reading
 for searches through files, hammering for shell commands, looking around for
@@ -52,6 +54,7 @@ DEFAULTS = {
     "hobby_after": 20,         # idle this long before pastimes start (s)
     "hobby_gap": [35, 110],    # seconds between pastimes
     "cursor": True,            # react to the pointer
+    "wander": True,            # stroll around on its own when idle
     "start_visible": False,
 }
 CFG = dict(DEFAULTS)
@@ -374,6 +377,14 @@ class Buddy(QWidget):
             self.play("wave")
             if text:
                 self.say(text, 4)
+        elif kind == "hobby" and ev.get("name") in HOBBIES:
+            _, lo, hi, _ = HOBBIES[ev["name"]]
+            self.hobby = ev["name"]
+            self.set_activity("hobby", duration=ev.get("duration") or random.uniform(lo, hi))
+            if text:
+                self.say(text, 3)
+        elif kind == "goto":
+            self.walk_to(float(ev.get("x", self.x)))
 
     @staticmethod
     def recent_events_start(window=15):
@@ -503,7 +514,7 @@ class Buddy(QWidget):
             if not self.s.loops(self.anim) and self.t >= self.s.duration(self.anim):
                 self.finish_oneshot()
 
-        if (self.state == "present" and self.target is None and not self.queue
+        if (CFG["wander"] and self.state == "present" and self.target is None and not self.queue
                 and self.activity in ("idle", "work") and now > self.next_wander):
             span = 200 if self.activity == "work" else self.roam_hi - self.roam_lo
             self.walk_to(min(self.roam_hi, max(self.roam_lo, self.x + random.uniform(-span, span))))

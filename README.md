@@ -5,6 +5,10 @@ taskbar and reacts to what Claude Code is doing.
 
 ![demo](docs/demo.gif)
 
+**[Watch the 2-minute demo video](https://github.com/Originalwhite/claude-buddy/raw/main/docs/demo.mp4)**: a
+(simulated) Claude Code session adding a feature, with the buddy reacting to every
+step, then passing the time.
+
 > Unofficial fan project. Not affiliated with or endorsed by Anthropic. Claude and
 > the Claude Code mascot belong to Anthropic.
 
@@ -80,6 +84,31 @@ the top of `buddy.py`, for example:
 `ground_offset` is the distance from the bottom of the screen to where its feet
 stand: set it to your panel's height plus a few pixels. The tray icon menu has
 show/hide, wave, and a Pastime submenu to trigger the idle animations.
+
+## Scripting it
+
+Besides the hook events, the overlay understands two events meant for demos and
+scripts. Append them as JSON lines to `~/.cache/claude-buddy/events.jsonl`:
+
+```sh
+echo '{"event": "hobby", "name": "moon", "duration": 10, "text": "Pretty moon tonight…"}' >> ~/.cache/claude-buddy/events.jsonl
+echo '{"event": "goto", "x": 3000}' >> ~/.cache/claude-buddy/events.jsonl   # screen x
+```
+
+Pastimes are `dance`, `moon`, `grass` and `nap`. Set `"wander": false` in
+`config.json` to stop it strolling around on its own.
+
+### Recording a demo
+
+`demo/run.sh` records the video above on KDE Plasma 6: it opens a temporary empty
+virtual desktop, plays a scripted Claude Code session (`demo/tui.py`) in Konsole
+in sync with buddy events, and records the bottom-right quarter of the screen with
+[gpu-screen-recorder](https://git.dec05eba.com/gpu-screen-recorder/about/).
+
+```sh
+SCREEN=2560x1440 systemd-run --user --collect ./demo/run.sh   # your screen size
+# -> ~/Videos/claude-buddy-demo.mp4
+```
 
 ## Making your own sprites
 
